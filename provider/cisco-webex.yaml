@@ -1,0 +1,37 @@
+identity:
+    author: "sig9org"
+    name: "cisco-webex"
+    label:
+        en_US: "Cisco Webex"
+        ja_JP: "Cisco Webex"
+        pt_BR: "Cisco Webex"
+        zh_Hans: "Cisco Webex"
+    description:
+        en_US: "Send messages and files to Cisco Webex."
+        ja_JP: "Cisco Webexへメッセージやファイルを送信します。"
+        pt_BR: "Envie mensagens e arquivos para o Cisco Webex."
+        zh_Hans: "向Cisco Webex发送消息和文件。"
+    icon: "icon.svg"
+    tags:
+        - social
+        - productivity
+credentials_for_provider:
+    api_key:
+        label:
+            en_US: "Personal Access Toekn"
+            ja_JP: "Personal Access Toekn"
+            pt_BR: "Personal Access Toekn"
+            zh_Hans: "Personal Access Toekn"
+        placeholder:
+            en_US: "Specify the access token for notifying the Webex Bot."
+            ja_JP: "Webex Botへ通知する為のアクセストークンを指定します。"
+            pt_BR: "Especifique o token de acesso para notificar o Webex Bot."
+            zh_Hans: "指定用于向Webex Bot发送通知的访问令牌。"
+        required: true
+        type: secret-input
+tools:
+    - tools/send-message.yaml
+    - tools/send-message-and-file.yaml
+extra:
+    python:
+        source: provider/cisco-webex.py

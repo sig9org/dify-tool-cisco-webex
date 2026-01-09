@@ -1,0 +1,95 @@
+identity:
+    name: "send-message-and-file"
+    author: "sig9org"
+    label:
+        en_US: "Send files to Webex"
+        ja_JP: "Webexへファイル送信"
+        pt_BR: "Enviar arquivos para o Webex"
+        zh_Hans: "向Webex发送文件"
+description:
+    human:
+        en_US: "Send messages and files to Cisco Webex."
+        ja_JP: "Cisco Webexへメッセージやファイルを送信します。"
+        pt_BR: "Envie mensagens e arquivos para o Cisco Webex."
+        zh_Hans: "向Cisco Webex发送消息和文件"
+    llm: "Send a message to Cisco Webex."
+parameters:
+    - name: dst
+      type: string
+      required: true
+      label:
+          en_US: "Room ID or E-Mail"
+          ja_JP: "Room ID または 電子メールアドレス"
+          pt_BR: "ID da sala ou e-mail"
+          zh_Hans: "房间ID或电子邮件"
+      human_description:
+          en_US: "Enter the recipient's Room ID or email address."
+          ja_JP: "宛先のRoom ID、または電子メールアドレスを入力します。"
+          pt_BR: "Insira o ID da sala ou o endereço de e-mail do destinatário."
+          zh_Hans: "请输入收件人的房间ID或电子邮件地址。"
+      llm_description: "Enter the recipient's Room ID or email address."
+      form: llm
+    - name: is_markdown
+      type: boolean
+      default: true
+      required: true
+      label:
+          en_US: "Enable Markdown"
+          ja_JP: "Markdownを有効化する"
+          pt_BR: "Ativar Markdown"
+          zh_Hans: "启用Markdown"
+      human_description:
+          en_US: "Messages will be sent in Markdown format. If invalid, they will be sent in plain text format."
+          ja_JP: "メッセージをMarkdown形式で送信します。無効な場合はテキスト形式で送信します。"
+          pt_BR: "As mensagens serão enviadas no formato Markdown. Se inválidas, serão enviadas no formato de texto simples."
+          zh_Hans: "以Markdown格式发送消息。若无效，则以文本格式发送。"
+      llm_description: "Select the format for the message you want to send."
+      form: llm
+    - name: message
+      type: string
+      required: false
+      label:
+          en_US: "Messages"
+          ja_JP: "メッセージ"
+          pt_BR: "Mensagem enviada"
+          zh_Hans: "发送消息"
+      human_description:
+          en_US: "Enter the message you wish to send."
+          ja_JP: "送信メッセージするメッセージを入力します。"
+          pt_BR: "Digite a mensagem que deseja enviar."
+          zh_Hans: "请输入要发送的消息。"
+      llm_description: "Enter the message you wish to send."
+      form: llm
+    - name: attachments
+      type: files
+      required: true
+      label:
+          en_US: "Attachment(s)"
+          ja_JP: "添付ファイル"
+          pt_BR: "anexos"
+          zh_Hans: "附件"
+      human_description:
+          en_US: "Specify the attachment(s)."
+          ja_JP: "添付ファイルを指定します。"
+          pt_BR: "Especifique o anexo."
+          zh_Hans: "指定附件。"
+      llm_description: "Specify the attachment(s)."
+      form: llm
+    - name: proxy
+      type: string
+      required: false
+      label:
+          en_US: "Proxy address"
+          ja_JP: "Proxyアドレス"
+          pt_BR: "Endereço proxy"
+          zh_Hans: "代理地址"
+      human_description:
+          en_US: "Enter the proxy address. If the proxy is disabled, the entered value will not be used."
+          ja_JP: "Proxyのアドレスを入力します。Proxyが無効設定の場合、入力した値は利用されません。"
+          pt_BR: "Insira o endereço do proxy. Se o proxy estiver desativado, o valor inserido não será utilizado."
+          zh_Hans: "输入代理地址。若代理处于无效状态，则输入的值将不会被使用。"
+      llm_description: "Enter the proxy address. If the proxy is disabled, the entered value will not be used."
+      form: llm
+extra:
+    python:
+        source: tools/send-message-and-file.py
